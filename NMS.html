@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solo Empire Console — No Man's Sky Roadmap</title>
+<style>
+@font-face{font-family:'Tektur';src:url(data:font/ttf;base64,@@TEKTUR@@) format('truetype');font-weight:500;font-style:normal;}
+@font-face{font-family:'Work Sans';src:url(data:font/ttf;base64,@@WORKREG@@) format('truetype');font-weight:400;font-style:normal;}
+@font-face{font-family:'Work Sans';src:url(data:font/ttf;base64,@@WORKBOLD@@) format('truetype');font-weight:700;font-style:normal;}
+@font-face{font-family:'IBM Plex Mono';src:url(data:font/ttf;base64,@@MONOREG@@) format('truetype');font-weight:400;font-style:normal;}
+@font-face{font-family:'IBM Plex Mono';src:url(data:font/ttf;base64,@@MONOBOLD@@) format('truetype');font-weight:700;font-style:normal;}
+
+:root{
+  --void:#0D0B1A; --panel:#171331; --panel2:#1E1A3E; --line:#332C5C;
+  --coral:#FF6B4A; --coral-dim:#4A2A22; --violet:#9B6BFF; --violet-dim:#2E2557; --teal:#2FE0C4; --teal-dim:#173B36;
+  --gold:#FFC24B; --ink:#F3EFFB; --ink-dim:#A6A0C6; --ink-faint:#726C93;
+  --r:16px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:radial-gradient(ellipse at 20% -10%, #241d47 0%, var(--void) 45%) fixed, var(--void);
+  color:var(--ink); font-family:'Work Sans',Arial,sans-serif; margin:0; padding:0; line-height:1.45;
+  font-size:15px;
+}
+h1,h2,h3,h4{font-family:'Tektur','Work Sans',Arial,sans-serif; font-weight:500; margin:0 0 8px 0; letter-spacing:.3px;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+a{color:var(--teal);}
+p{margin:0 0 8px 0;}
+.wrap{max-width:960px; margin:0 auto; padding:0 22px 60px 22px;}
+strong{color:var(--ink); font-weight:700;}
+
+/* ---------- top nav ---------- */
+.topnav{position:-webkit-sticky; position:sticky; top:0; z-index:50; background:rgba(13,11,26,.92); border-bottom:1px solid var(--line); backdrop-filter:blur(6px);}
+.topnav-inner{max-width:960px; margin:0 auto; padding:10px 22px; display:flex; align-items:center; flex-wrap:wrap;}
+.topnav a{font-family:'IBM Plex Mono',monospace; font-size:11px; text-decoration:none; color:var(--ink-dim); border:1px solid var(--line); border-radius:20px; padding:6px 12px; margin:3px 6px 3px 0; white-space:nowrap; display:inline-block;}
+.topnav a:hover{color:var(--void); background:var(--teal); border-color:var(--teal);}
+.topnav .brand{font-family:'Tektur'; color:var(--ink); font-size:13px; margin-right:14px; letter-spacing:1px;}
+
+/* ---------- hero ---------- */
+.hero{padding:44px 0 10px 0;}
+.eyebrow{font-family:'IBM Plex Mono',monospace; color:var(--teal); font-size:12px; letter-spacing:3px; text-transform:uppercase; margin-bottom:10px;}
+.hero h1{font-size:38px; line-height:1.1; background:linear-gradient(90deg,var(--coral),var(--violet) 55%,var(--teal)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.hero .sub{color:var(--ink-dim); max-width:600px; font-size:15.5px;}
+
+.readout{display:flex; flex-wrap:wrap; margin:22px -6px 0 -6px;}
+.readout div{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:9px 14px; margin:6px; font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--ink-dim);}
+.readout span{color:var(--teal); display:block; font-size:13.5px; margin-top:2px;}
+
+/* ---------- flight path timeline ---------- */
+.timeline{position:relative; height:150px; margin:38px 0 10px 0;}
+.timeline .bar{position:absolute; top:44px; left:9%; right:9%; height:5px; border-radius:3px; background:linear-gradient(90deg,var(--coral),var(--violet),var(--teal));}
+.timeline .nodes{position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between; padding:0 4%;}
+.tnode{width:120px; text-align:center;}
+.tnode .dot{width:64px; height:64px; border-radius:50%; margin:0 auto 10px auto; display:flex; align-items:center; justify-content:center; border:3px solid var(--void); box-shadow:0 0 0 2px var(--line); font-family:'Tektur'; font-size:20px;}
+.tnode .dot svg{width:26px;height:26px;}
+.tnode.c .dot{background:var(--coral); color:#2c1710;}
+.tnode.a .dot{background:var(--violet); color:#1c1533;}
+.tnode.s .dot{background:var(--teal); color:#062824;}
+.tnode .lbl{font-family:'Tektur'; font-size:12px; letter-spacing:1.5px;}
+.tnode .sub{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink-faint); margin-top:2px;}
+
+/* legend */
+.legend{display:flex; flex-wrap:wrap; margin-top:26px;}
+.legend .li{display:flex; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 12px; margin:5px 8px 5px 0; font-size:12px; color:var(--ink-dim);}
+.legend svg{width:16px; height:16px; margin-right:8px; flex:none;}
+
+/* ---------- section / phase headers ---------- */
+.phase{margin-top:56px; padding-top:18px; border-top:1px solid var(--line);}
+.phase-head{display:flex; align-items:center; flex-wrap:wrap; margin-bottom:6px;}
+.phase-badge{font-family:'Tektur'; font-size:13px; letter-spacing:2px; padding:6px 14px; border-radius:20px; margin-right:12px; white-space:nowrap;}
+.ph-c .phase-badge{background:var(--coral-dim); color:var(--coral); border:1px solid var(--coral);}
+.ph-a .phase-badge{background:var(--violet-dim); color:var(--violet); border:1px solid var(--violet);}
+.ph-s .phase-badge{background:var(--teal-dim); color:var(--teal); border:1px solid var(--teal);}
+.phase h2{font-size:24px; margin:0;}
+.phase .goal{color:var(--ink-dim); max-width:680px; margin-top:6px; font-size:14px;}
+.progress-track{height:8px; background:var(--panel); border-radius:5px; margin:16px 0 4px 0; overflow:hidden; border:1px solid var(--line);}
+.progress-fill{height:100%; width:0%; border-radius:5px; transition:width .3s ease;}
+.ph-c .progress-fill{background:var(--coral);} .ph-a .progress-fill{background:var(--violet);} .ph-s .progress-fill{background:var(--teal);}
+.progress-label{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-faint);}
+
+/* ---------- section (sub) ---------- */
+.sec{margin-top:26px;}
+.sec-title{display:flex; align-items:center; margin-bottom:10px;}
+.sec-title svg{width:22px; height:22px; margin-right:10px; flex:none;}
+.sec-title h3{font-size:17px;}
+.sec-num{font-family:'IBM Plex Mono',monospace; color:var(--ink-faint); font-size:11px; margin-right:8px;}
+
+/* ---------- cards ---------- */
+details.card{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px 20px; margin:12px 0;}
+.ph-c details.card{border-left:4px solid var(--coral);}
+.ph-a details.card{border-left:4px solid var(--violet);}
+.ph-s details.card{border-left:4px solid var(--teal);}
+details.card summary{cursor:pointer; font-family:'Tektur'; font-size:14.5px; list-style:none; display:flex; align-items:center;}
+details.card summary::-webkit-details-marker{display:none;}
+details.card summary:before{content:'▸'; display:inline-block; margin-right:10px; color:var(--ink-faint); transition:transform .15s;}
+details.card[open] summary:before{transform:rotate(90deg); color:var(--teal);}
+.card-body{margin-top:12px; padding-top:12px; border-top:1px dashed var(--line);}
+.note{background:var(--panel2); border-radius:10px; padding:10px 14px; margin-top:10px; font-size:13px; color:var(--ink-dim); border:1px solid var(--line);}
+.note b{color:var(--gold); font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1px; text-transform:uppercase; display:block; margin-bottom:3px;}
+
+/* checklist items */
+.chk{display:flex; align-items:flex-start; margin:9px 0; cursor:pointer; -webkit-user-select:none; user-select:none;}
+.box{width:19px; height:19px; min-width:19px; border:2px solid var(--ink-faint); border-radius:5px; margin-right:11px; margin-top:1px; position:relative; background:transparent;}
+.box svg{position:absolute; top:1px; left:1px; width:13px; height:13px; stroke:var(--void); stroke-width:3; opacity:0; fill:none;}
+.chk.done .box{background:var(--teal); border-color:var(--teal);}
+.chk.done .box svg{opacity:1;}
+.chk.done .ctext{color:var(--ink-faint); text-decoration:line-through;}
+.ctext{font-size:13.8px;}
+
+/* ---------- flow diagrams ---------- */
+.flow{display:flex; flex-wrap:wrap; align-items:stretch; margin:16px 0;}
+.fstep{background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:12px 14px; width:150px; margin:0 26px 18px 0; position:relative;}
+.fstep:after{content:'→'; position:absolute; right:-22px; top:50%; transform:translateY(-50%); color:var(--ink-faint); font-size:18px;}
+.fstep:last-child{margin-right:0;}
+.fstep:last-child:after{content:'';}
+.fstep svg{width:20px; height:20px; margin-bottom:6px;}
+.fstep .ftitle{font-family:'Tektur'; font-size:12px; margin-bottom:3px; line-height:1.25;}
+.fstep .fsub{font-size:11px; color:var(--ink-dim); line-height:1.3;}
+.flow-cap{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-faint); margin-top:-8px; margin-bottom:14px;}
+
+/* balance visual (settlement) */
+.balance{display:flex; flex-wrap:wrap; align-items:center; margin:14px 0;}
+.bside{width:270px; margin:8px 30px 8px 0;}
+.bside .blabel{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1px; margin-bottom:5px; text-transform:uppercase;}
+.bbar{height:20px; background:var(--void); border:1px solid var(--line); border-radius:6px; overflow:hidden;}
+.bbar i{display:block; height:100%;}
+.bwin .bbar i{width:78%; background:var(--teal);}
+.blose .bbar i{width:40%; background:var(--coral);}
+.bvs{font-family:'Tektur'; font-size:22px; color:var(--ink-faint); margin:0 10px;}
+
+/* ---------- chip grids (exocraft, resources, npcs) ---------- */
+.chipgrid{display:flex; flex-wrap:wrap; margin:14px 0;}
+.chip{background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:12px 14px; width:206px; margin:0 14px 14px 0;}
+.chip .ctop{display:flex; align-items:center; margin-bottom:6px;}
+.chip svg{width:18px; height:18px; margin-right:8px; flex:none; color:var(--teal);}
+.chip .cname{font-family:'Tektur'; font-size:12.5px;}
+.chip .cdesc{font-size:11.8px; color:var(--ink-dim);}
+.chip .ctag{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--gold); margin-top:6px;}
+
+/* ---------- tables ---------- */
+table{width:100%; border-collapse:collapse; margin:12px 0; font-size:12.8px;}
+th{font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.5px; color:var(--ink-faint); text-align:left; padding:6px 10px; border-bottom:2px solid var(--line);}
+td{padding:8px 10px; border-bottom:1px solid var(--line); color:var(--ink-dim); vertical-align:top;}
+tr td:first-child{color:var(--ink); font-weight:700;}
+
+/* completionist big card */
+.finish{background:linear-gradient(135deg, var(--teal-dim), var(--panel) 60%); border:1px solid var(--teal); border-radius:var(--r); padding:22px 24px; margin-top:18px;}
+
+/* footer */
+footer{margin-top:60px; padding:26px 0 40px 0; border-top:1px solid var(--line); color:var(--ink-faint); font-size:12px;}
+.resetbtn{font-family:'IBM Plex Mono',monospace; background:none; border:1px solid var(--line); color:var(--ink-dim); border-radius:8px; padding:8px 14px; cursor:pointer; font-size:11px;}
+.resetbtn:hover{border-color:var(--coral); color:var(--coral);}
+.overall{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--teal); margin-bottom:10px;}
+
+/* misc */
+.hr-mini{border:none; border-top:1px dashed var(--line); margin:22px 0;}
+.two-col{display:flex; flex-wrap:wrap; margin:0 -10px;}
+.two-col > div{flex:1; min-width:280px; margin:0 10px;}
+
+@media print{
+  body{background:var(--void) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  .topnav{position:static;}
+  .no-print{display:none !important;}
+  .phase{page-break-before:always;}
+  details.card{page-break-inside:avoid;}
+  .flow{page-break-inside:avoid;}
+}
+@media (max-width:640px){
+  .hero h1{font-size:28px;}
+  .timeline{height:170px;}
+  .tnode{width:80px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg style="display:none">
+<defs>
+<symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 2.5c3.2 2.6 4.6 6.7 4.3 10.9-.1 1.4-.5 2.7-1.2 3.9l-3.1 2.2-3.1-2.2c-.7-1.2-1.1-2.5-1.2-3.9C7.4 9.2 8.8 5.1 12 2.5Z"/>
+  <circle cx="12" cy="10.4" r="1.7"/>
+  <path d="M8.6 15.8 6 20.3M15.4 15.8 18 20.3M9.6 19.3h4.8"/>
+</symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="3.6"/>
+  <g>
+    <rect x="10.9" y="1.6" width="2.2" height="4" rx="1"/>
+    <rect x="10.9" y="1.6" width="2.2" height="4" rx="1" transform="rotate(45 12 12)"/>
+    <rect x="10.9" y="1.6" width="2.2" height="4" rx="1" transform="rotate(90 12 12)"/>
+    <rect x="10.9" y="1.6" width="2.2" height="4" rx="1" transform="rotate(135 12 12)"/>
+    <rect x="10.9" y="1.6" width="2.2" height="4" rx="1" transform="rotate(180 12 12)"/>
+    <rect x="10.9" y="1.6" width="2.2" height="4" rx="1" transform="rotate(225 12 12)"/>
+    <rect x="10.9" y="1.6" width="2.2" height="4" rx="1" transform="rotate(270 12 12)"/>
+    <rect x="10.9" y="1.6" width="2.2" height="4" rx="1" transform="rotate(315 12 12)"/>
+  </g>
+</symbol>
+<symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="12" cy="6.4" rx="7.4" ry="2.6"/>
+  <path d="M4.6 6.4v5.1c0 1.4 3.3 2.6 7.4 2.6s7.4-1.2 7.4-2.6V6.4"/>
+  <path d="M4.6 11.5v5.1c0 1.4 3.3 2.6 7.4 2.6s7.4-1.2 7.4-2.6v-5.1"/>
+</symbol>
+<symbol id="i-city" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 21V10l4.5-3 4.5 3v11M12.5 21V6.5L16 4l4.5 2.5V21M3 21h18"/>
+  <path d="M6 13.2h3M6 16.6h3M14.7 10h3.6M14.7 13.4h3.6M14.7 16.8h3.6"/>
+</symbol>
+<symbol id="i-portal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="9"/>
+  <circle cx="12" cy="12" r="4.6"/>
+  <path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/>
+</symbol>
+<symbol id="i-scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 4h11a2 2 0 0 1 2 2v13a1.6 1.6 0 0 1-2.7 1.1L15 19H7a2 2 0 0 1-2-2V6"/>
+  <path d="M6 4a2 2 0 0 0-2 2v0a2 2 0 0 0 2 2"/>
+  <path d="M8 9h7M8 12.3h7M8 15.6h4"/>
+</symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 12.5 9.5 18 20 6"/>
+</symbol>
+<symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 3 22 20H2Z"/>
+  <path d="M12 9.5v4.4"/><circle cx="12" cy="16.8" r=".2" fill="currentColor"/>
+</symbol>
+<symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>
+</symbol>
+<symbol id="i-dish" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 15a8 8 0 0 1 8-8"/>
+  <path d="M4 15a1.8 1.8 0 1 0 3.6 0A1.8 1.8 0 1 0 4 15Z"/>
+  <path d="M12 7 20 4M12 7l3 8"/>
+</symbol>
+<symbol id="i-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="2.5" y="7.5" width="16" height="9" rx="1.8"/>
+  <path d="M18.5 10.5h2.2v3h-2.2z" fill="currentColor" stroke="none"/>
+  <path d="M11.6 9.3 8.6 13h2.7l-1.7 3.6 4-4.6h-2.9z" fill="currentColor" stroke="none"/>
+</symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 21S5 13.6 5 9a7 7 0 0 1 14 0c0 4.6-7 12-7 12Z"/><circle cx="12" cy="9" r="2.4"/>
+</symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 2.5 20 5.8v5.6c0 5-3.4 8.7-8 9.6-4.6-.9-8-4.6-8-9.6V5.8Z"/><path d="M8.6 12 11 14.5l4.6-5"/>
+</symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+  <path d="M12 2.5 14.9 9l7.1.9-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7-5.2-4.9L9.1 9Z"/>
+</symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 4.6c2.4-1 5.4-1 8 .5v14c-2.6-1.5-5.6-1.5-8-.5Z"/>
+  <path d="M20 4.6c-2.4-1-5.4-1-8 .5v14c2.6-1.5 5.6-1.5 8-.5Z"/>
+</symbol>
+<symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="9.2"/><path d="M15.5 8.5 13.3 13.3 8.5 15.5l2.2-4.8Z"/>
+</symbol>
+<symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 21V4"/><path d="M5 4.5c2.2-1.4 4-1.4 6 0s3.8 1.4 6 0v8c-2.2 1.4-4 1.4-6 0s-3.8-1.4-6 0Z"/>
+</symbol>
+</defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<div class="topnav no-print">
+  <div class="topnav-inner">
+    <span class="brand">▣ NMS Guide</span>
+    <a href="#now">Right Now</a>
+    <a href="#c-class">C-Class</a>
+    <a href="#a-class">A-Class</a>
+    <a href="#s-class">S-Class</a>
+    <a href="#appendix">Appendix</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="eyebrow">// fresh save · all blueprints known · solo empire protocol</div>
+  <h1>YOUR SOLO EMPIRE</h1>
+  <p class="sub">A visual command console for building an automated industry, your first freighter, your own settlement, and the full story — from where you're standing right now to a fully self-sufficient one-person empire.</p>
+
+  <div class="readout">
+    <div>STATUS<span>2 planets visited</span></div>
+    <div>SHIP<span>Repaired · en route</span></div>
+    <div>BLUEPRINTS<span class="mono">ALL KNOWN</span></div>
+    <div>DIFFICULTY<span>Normal / Relaxed*</span></div>
+    <div>BUILD<span>mid-2026 · Swarm/Xeno Arena/Remnant</span></div>
+  </div>
+
+  <div class="timeline">
+    <div class="bar"></div>
+    <div class="nodes">
+      <div class="tnode c"><div class="dot"><svg class="ic"><use href="#i-rocket"/></svg></div><div class="lbl">C-CLASS</div><div class="sub">INITIATE</div></div>
+      <div class="tnode a"><div class="dot"><svg class="ic"><use href="#i-gear"/></svg></div><div class="lbl">A-CLASS</div><div class="sub">OPERATOR</div></div>
+      <div class="tnode s"><div class="dot"><svg class="ic"><use href="#i-city"/></svg></div><div class="lbl">S-CLASS</div><div class="sub">OVERSEER</div></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="li"><svg><use href="#i-book"/></svg> Card = read this once, know it forever</div>
+    <div class="li"><svg><use href="#i-compass"/></svg> Flow = the exact steps, in order</div>
+    <div class="li"><svg><use href="#i-check"/></svg> Checklist = click it as you do it (saved automatically)</div>
+  </div>
+  <p class="mono" style="font-size:10.5px;color:var(--ink-faint);margin-top:14px;">*On Survival/Permadeath, hazard protection drains faster — flagged below where it matters most.</p>
+</div>
+
+<!-- ============ RIGHT NOW ============ -->
+<div class="phase ph-c" id="now" data-phase="now">
+  <div class="phase-head">
+    <span class="phase-badge">▸ DO THIS FIRST</span>
+    <h2>Right Now — Bridge to C-Class</h2>
+  </div>
+  <p class="goal">You just left planet 1 and reached your second planet. Close these loose ends before anything else — they unlock everything downstream.</p>
+
+  <div class="flow">
+    <div class="fstep"><svg class="ic"><use href="#i-check"/></svg><div class="ftitle">Follow ship AI</div><div class="fsub">Keep answering mission prompts — this is the Artemis Path starting</div></div>
+    <div class="fstep"><svg class="ic"><use href="#i-rocket"/></svg><div class="ftitle">Hyperdrive</div><div class="fsub">Fuel with Antimatter / Warp Cells</div></div>
+    <div class="fstep"><svg class="ic"><use href="#i-pin"/></svg><div class="ftitle">First station</div><div class="fsub">Unlocks economy, missions, outfitting</div></div>
+    <div class="fstep"><svg class="ic"><use href="#i-target"/></svg><div class="ftitle">Scan habit</div><div class="fsub">Flora/fauna/mineral scans = free money</div></div>
+    <div class="fstep"><svg class="ic"><use href="#i-portal"/></svg><div class="ftitle">Anomaly summons</div><div class="fsub">Land in it once → unlocks every vendor</div></div>
+  </div>
+
+  <details class="card" open>
+    <summary>Checklist — before you move on</summary>
+    <div class="card-body">
+      <div class="chk" data-id="now1"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Hyperdrive installed and fueled (Antimatter or Warp Cells)</span></div>
+      <div class="chk" data-id="now2"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Stepped inside a Trading Post / Space Station at least once</span></div>
+      <div class="chk" data-id="now3"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Bought a basic Mining Beam + Scanner upgrade for the multi-tool</span></div>
+      <div class="chk" data-id="now4"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Landed inside the Space Anomaly once (unlocks Nada, Polo, the Nexus, all vendors)</span></div>
+      <div class="chk" data-id="now5"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Noted any Crashed Ship / Distress Beacon seen so far — repair-and-sell is easy early cash</span></div>
+    </div>
+  </details>
+</div>
+
+<!-- ============================================================ -->
+<!-- ============ C-CLASS : EARLY GAME ============ -->
+<!-- ============================================================ -->
+<div class="phase ph-c" id="c-class" data-phase="c">
+  <div class="phase-head">
+    <span class="phase-badge">C-CLASS</span>
+    <h2>Early Game — The Initiate</h2>
+  </div>
+  <p class="goal"><strong>Goal:</strong> stop being fragile, learn the core loops, get a real base + a small automated farm running, get your first Exocraft, and bank real money. This is the foundation everything else sits on.</p>
+  <div class="progress-track"><div class="progress-fill" id="pf-c"></div></div>
+  <div class="progress-label" id="pl-c">0 / 0 done</div>
+
+  <!-- 1.1 resources -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-gear"/></svg><h3><span class="sec-num">01</span>The resources you'll live and die by</h3></div>
+    <div class="chipgrid">
+      <div class="chip"><div class="ctop"><svg><use href="#i-gear"/></svg><span class="cname">Carbon</span></div><div class="cdesc">Plants/trees. Life-support fuel, universal early fuel.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-gear"/></svg><span class="cname">Oxygen</span></div><div class="cdesc">Plants/crystals. Hazard refill, refining.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-gear"/></svg><span class="cname">Sodium</span></div><div class="cdesc">Coastal plants/salt. Hazard protection, portal charging.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-gear"/></svg><span class="cname">Ferrite Dust</span></div><div class="cdesc">Rocks/asteroids. Launch fuel → refines to Pure/Magnetised Ferrite.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-gear"/></svg><span class="cname">Di-hydrogen</span></div><div class="cdesc">Blue/white crystals. Hyperdrive fuel.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-coin"/></svg><span class="cname">Copper / Cobalt</span></div><div class="cdesc">Deposits. Copper→Chromatic Metal; Cobalt = great farm value.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-coin"/></svg><span class="cname">Silver / Gold / Platinum</span></div><div class="cdesc">Deposits/asteroids. Trade goods, building costs.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-coin"/></svg><span class="cname">Tritium</span></div><div class="cdesc">Asteroids/moons. Frigate fuel.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-star"/></svg><span class="cname">Nanites</span></div><div class="cdesc">Discoveries/milestones. Upgrades class &amp; slots on ship/tool/suit/exocraft.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-star"/></svg><span class="cname">Salvaged Data</span></div><div class="cdesc">Crates/ruins. You know every blueprint already — just sell it.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-star"/></svg><span class="cname">Quicksilver</span></div><div class="cdesc">Nada, Nexus, expeditions. Cosmetic currency.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-coin"/></svg><span class="cname">Units</span></div><div class="cdesc">The actual money. Everything converts to this eventually.</div></div>
+    </div>
+    <div class="note"><b>Efficiency tip</b>Don't over-mine early — deposits regenerate. Time is the real bottleneck, not resources. Grab what the next 2-3 steps need and move on.</div>
+  </div>
+
+  <!-- 1.2 -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-target"/></svg><h3><span class="sec-num">02</span>Immediate priorities</h3></div>
+    <details class="card">
+      <summary>Checklist — first upgrades</summary>
+      <div class="card-body">
+        <div class="chk" data-id="c2-1"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Push Artemis Path far enough for 3-5 system warps (each is a small chance at a free freighter encounter, see A-Class)</span></div>
+        <div class="chk" data-id="c2-2"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Advanced Mining Laser + basic Scanner upgrade equipped</span></div>
+        <div class="chk" data-id="c2-3"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Hazard protection upgraded as soon as you can afford it</span></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 1.3 base -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-city"/></svg><h3><span class="sec-num">03</span>Build your first proper base</h3></div>
+    <details class="card">
+      <summary>Checklist — base essentials</summary>
+      <div class="card-body">
+        <div class="chk" data-id="c3-1"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Pick a planet with mild weather, flat ground, ideally near a station</span></div>
+        <div class="chk" data-id="c3-2"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Drop a Base Computer (this sets your respawn point)</span></div>
+        <div class="chk" data-id="c3-3"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Build a Refiner + Storage Containers</span></div>
+        <div class="chk" data-id="c3-4"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Build a Teleporter — instant travel between bases &amp; stations, do this early</span></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 1.4 first farm -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-battery"/></svg><h3><span class="sec-num">04</span>Your first automated farm <span style="color:var(--ink-faint); font-weight:400;">— learn the loop, small scale</span></h3></div>
+    <div class="flow">
+      <div class="fstep"><svg class="ic"><use href="#i-target"/></svg><div class="ftitle">Survey Device</div><div class="fsub">Analysis Visor upgrade — required to see hotspots at all</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-pin"/></svg><div class="ftitle">Find deposit</div><div class="fsub">Survey Mode, walk until proximity reads out</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-gear"/></svg><div class="ftitle">Place Extractor</div><div class="fsub">Mineral or Gas Extractor, directly on the spot</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-battery"/></svg><div class="ftitle">Power it</div><div class="fsub">Solar Panel + Battery (free, anywhere)</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-coin"/></svg><div class="ftitle">Depot + Pipe</div><div class="fsub">Extractor caps at 250 — Depot holds 1,000</div></div>
+    </div>
+    <div class="note"><b>Which resource?</b>Don't overthink it — Silver, Gold, or Copper are all fine "learn the ropes" targets. The serious version comes in A-Class once you have a freighter and Indium Drive.</div>
+    <details class="card">
+      <summary>Checklist — small farm built</summary>
+      <div class="card-body">
+        <div class="chk" data-id="c4-1"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Survey Device equipped on multi-tool</span></div>
+        <div class="chk" data-id="c4-2"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">1 extractor placed + powered (Solar+Battery or Biofuel Reactor)</span></div>
+        <div class="chk" data-id="c4-3"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Supply Depot + Pipe connected so it doesn't cap out</span></div>
+        <div class="chk" data-id="c4-4"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">2-4 more extractors added to the same hotspot</span></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 1.5 exocraft -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-rocket"/></svg><h3><span class="sec-num">05</span>Get your first Exocraft</h3></div>
+    <p style="color:var(--ink-dim); font-size:13px;">Build the Exocraft Terminal at your base, place a Geobay, and — since you already know the blueprints — just gather materials and build. Start with the <strong>Roamer</strong>.</p>
+    <div class="chipgrid">
+      <div class="chip"><div class="ctop"><svg><use href="#i-rocket"/></svg><span class="cname">Roamer</span></div><div class="cdesc">All-rounder, first pick.</div><span class="ctag">28 slots</span></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-rocket"/></svg><span class="cname">Nomad</span></div><div class="cdesc">Most agile, glides over water.</div><span class="ctag">16 slots</span></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-rocket"/></svg><span class="cname">Pilgrim</span></div><div class="cdesc">Fastest in a straight line once upgraded.</div><span class="ctag">16 slots</span></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-rocket"/></svg><span class="cname">Colossus</span></div><div class="cdesc">Cargo hauler, built-in mining laser.</div><span class="ctag">42 slots</span></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-shield"/></svg><span class="cname">Minotaur</span></div><div class="cdesc">Mech suit — combat, mining, full weather immunity.</div><span class="ctag">28 slots</span></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-rocket"/></svg><span class="cname">Nautilon</span></div><div class="cdesc">Only submersible — underwater exploration/mining/combat.</div><span class="ctag">28 slots</span></div>
+    </div>
+    <div class="chk" data-id="c5-1"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Exocraft Terminal + first Geobay (Roamer) built</span></div>
+    <div class="chk" data-id="c5-2"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Exocraft Summoning Station built once you have 2+ bases</span></div>
+  </div>
+
+  <!-- 1.6 money -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-coin"/></svg><h3><span class="sec-num">06</span>Early money &amp; Nanites <span style="color:var(--ink-faint);font-weight:400;">— run these in parallel</span></h3></div>
+    <details class="card">
+      <summary>Checklist — cash flow</summary>
+      <div class="card-body">
+        <div class="chk" data-id="c6-1"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext"><strong>Crashed-ship flipping</strong> — repair cheap, fly to a station, sell. Repeatable, zero setup.</span></div>
+        <div class="chk" data-id="c6-2"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext"><strong>Storm Crystals</strong> — harvest during extreme weather with hazard protection topped up</span></div>
+        <div class="chk" data-id="c6-3"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Scan everything — fauna/flora/mineral scans add up fast, cost nothing</span></div>
+        <div class="chk" data-id="c6-4"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Sell spare Salvaged Data instead of hoarding it (you don't need blueprints)</span></div>
+        <div class="chk" data-id="c6-5"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Bank toward <strong>5-10 million units</strong> — the threshold where a freighter stops being a stretch</span></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 1.7 upgrades -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-star"/></svg><h3><span class="sec-num">07</span>First upgrade pass &amp; Supercharged Slots</h3></div>
+    <p style="color:var(--ink-dim); font-size:13px;">Any tech placed in a <strong style="color:var(--gold);">Supercharged Slot</strong> gets a big stat boost. Put your <em>best, most-upgraded</em> tech there — not just the base module.</p>
+    <div class="two-col">
+      <div class="chip" style="width:auto;">
+        <div class="ctop"><svg><use href="#i-shield"/></svg><span class="cname">Exosuit &amp; Exocraft</span></div>
+        <div class="cdesc">Always exactly <strong style="color:var(--ink);">3</strong> supercharged slots, same layout for everyone.</div>
+      </div>
+      <div class="chip" style="width:auto;">
+        <div class="ctop"><svg><use href="#i-rocket"/></svg><span class="cname">Ship / Multi-tool / Freighter</span></div>
+        <div class="cdesc">More slots as class rises C→B→A→S, maxing at <strong style="color:var(--ink);">4</strong> for S-class. Position is fixed per item you own.</div>
+      </div>
+    </div>
+    <div class="chk" data-id="c7-1"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Best weapon/mining upgrades + hazard/jetpack upgrades placed in whatever supercharged slots you have now</span></div>
+  </div>
+
+  <!-- 1.8 story -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-scroll"/></svg><h3><span class="sec-num">08</span>Keep the story moving</h3></div>
+    <p style="color:var(--ink-dim); font-size:13px;">The <strong>Artemis Path</strong> is your extended tutorial + lore spine — a lot of later content (settlements, Autophage, Multitudes) is gated behind it. Answer its prompts whenever they pop up; it's mostly dialogue, no dedicated grind time needed.</p>
+  </div>
+
+  <!-- 1.9 guilds -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-flag"/></svg><h3><span class="sec-num">09</span>Start Guild/race standing now — it compounds</h3></div>
+    <details class="card">
+      <summary>Checklist — standing basics</summary>
+      <div class="card-body">
+        <div class="chk" data-id="c9-1"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Talk to the Mission Agent at any station — missions raise standing with that system's dominant race (Gek/Vy'keen/Korvax) or a Guild (Explorers/Traders/Mercenaries)</span></div>
+        <div class="chk" data-id="c9-2"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Gift race relics to raise standing fast: Gek Relic/GekNip · Vy'keen Dagger/Effigy · Korvax Casing/Convergence Cube</span></div>
+        <div class="chk" data-id="c9-3"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Know this matters: the Artemis mission "Patterns in Time" needs standing with all three races</span></div>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ============ A-CLASS : MID GAME ============ -->
+<!-- ============================================================ -->
+<div class="phase ph-a" id="a-class" data-phase="a">
+  <div class="phase-head">
+    <span class="phase-badge">A-CLASS</span>
+    <h2>Mid Game — The Operator</h2>
+  </div>
+  <p class="goal"><strong>Goal:</strong> scale the farm into a real industrial operation, get your freighter and outfit it as a mobile base, become Overseer of your own settlement, unlock portals, and push the story into Autophage territory.</p>
+  <div class="progress-track"><div class="progress-fill" id="pf-a"></div></div>
+  <div class="progress-label" id="pl-a">0 / 0 done</div>
+
+  <!-- 2.1 mega farm -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-battery"/></svg><h3><span class="sec-num">10</span>The industrial mega-farm <span style="color:var(--ink-faint); font-weight:400;">— your passive-income empire</span></h3></div>
+    <div class="flow">
+      <div class="fstep"><svg class="ic"><use href="#i-coin"/></svg><div class="ftitle">Pick target</div><div class="fsub">Activated Indium (Blue star, needs Indium Drive) or any high-value mineral</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-gear"/></svg><div class="ftitle">5-8 extractors</div><div class="fsub">One network. Split into 2 networks beyond ~8</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-battery"/></svg><div class="ftitle">EM Generator</div><div class="fsub">130-315 kU/s each, separate Power hotspot, no fuel</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-coin"/></svg><div class="ftitle">Depots + Refiner</div><div class="fsub">Chain Supply Depots; refine for a value multiplier</div></div>
+    </div>
+    <div class="note"><b>Bonus low-effort farms</b>An Automated Trap near water (with a Fishing Rig on your multi-tool) collects Fish passively. A Nutrient Processor turns 2 harvested ingredients into cooked dishes — sell them, or feed samples to Iteration: Cronus at the Anomaly.</div>
+    <div class="note"><b>Efficiency tip</b>Build this farm on (or teleport-linked to) the same planet as your future Settlement — you'll visit both constantly, and the Settlement's Base Teleport Module makes shuttling instant.</div>
+    <details class="card">
+      <summary>Checklist — mega-farm online</summary>
+      <div class="card-body">
+        <div class="chk" data-id="a1-1"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Target resource picked, hotspot located</span></div>
+        <div class="chk" data-id="a1-2"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">5-8 extractors built and powered by Electromagnetic Generator(s)</span></div>
+        <div class="chk" data-id="a1-3"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Multiple Supply Depots chained with Supply Pipe</span></div>
+        <div class="chk" data-id="a1-4"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">(Optional) Refiner loop set up for a value multiplier</span></div>
+        <div class="chk" data-id="a1-5"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">(Optional) Automated fish trap + Nutrient Processor cooking loop running</span></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 2.2 freighter -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-rocket"/></svg><h3><span class="sec-num">11</span>Getting your Freighter — for free (or nearly)</h3></div>
+    <div class="flow">
+      <div class="fstep"><svg class="ic"><use href="#i-compass"/></svg><div class="ftitle">Keep warping</div><div class="fsub">Every jump can trigger a distress call</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-warn"/></svg><div class="ftitle">Freighter attacked</div><div class="fsub">Huge NPC freighter swarmed by pirates</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-shield"/></svg><div class="ftitle">Defend it</div><div class="fsub">Kill pirates, don't damage the freighter itself</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-coin"/></svg><div class="ftitle">Dock &amp; talk</div><div class="fsub">Captain offers it free or steeply discounted</div></div>
+    </div>
+    <div class="note"><b>Optional reroll</b>Declining the first offer can trigger a second, sometimes-better encounter later — not guaranteed, costs nothing to try if you're not rushed. Regular freighters run ~15-19 slots; capital-class are bigger and rarer.</div>
+    <div class="chk" data-id="a2-1"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">First freighter acquired</span></div>
+  </div>
+
+  <!-- 2.3 freighter base -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-city"/></svg><h3><span class="sec-num">12</span>Turn it into your mobile base</h3></div>
+    <p style="color:var(--ink-dim); font-size:13px;">From the bridge, open the Freighter build menu (~21×22 grid per floor, a dozen-plus floors). Four room categories snap together: <strong>Construction, Technology, Agricultural, Industrial.</strong></p>
+    <details class="card">
+      <summary>Checklist — freighter fit-out</summary>
+      <div class="card-body">
+        <div class="chk" data-id="a3-1"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Several Storage Rooms built (50 slots each, tied to your save — never lost)</span></div>
+        <div class="chk" data-id="a3-2"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext"><strong>Stellar Extractor Room</strong> built — auto-produces materials based on current star system, deposits on jump</span></div>
+        <div class="chk" data-id="a3-3"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Teleporter + Galactic Trade Terminal built</span></div>
+        <div class="chk" data-id="a3-4"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Orbital Exocraft Materialiser unlocked (summon any exocraft, no Geobay needed)</span></div>
+        <div class="chk" data-id="a3-5"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Cultivation Chambers (biodomes) added if you want plant farming aboard too</span></div>
+      </div>
+    </details>
+    <div class="note"><b>Note</b>New freighter room blueprints generally cost Salvaged Frigate Modules — earned from frigate expeditions below.</div>
+  </div>
+
+  <!-- 2.4 frigates -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-dish"/></svg><h3><span class="sec-num">13</span>Frigates &amp; Fleet Command — passive expeditions</h3></div>
+    <table>
+      <tr><th>Specialization</th><th>Passive effect</th></tr>
+      <tr><td>Combat</td><td>Assists in space fights, summons friendly ships</td></tr>
+      <tr><td>Exploration</td><td>Locates Ancient Ruins in-system</td></tr>
+      <tr><td>Industrial</td><td>Produces Magnetised Ferrite (land to collect)</td></tr>
+      <tr><td>Trade</td><td>Produces Chromatic Metal</td></tr>
+      <tr><td>Support</td><td>Produces Condensed Carbon, cheaper fuel needs</td></tr>
+    </table>
+    <details class="card">
+      <summary>Checklist — fleet running</summary>
+      <div class="card-body">
+        <div class="chk" data-id="a4-1"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Fleet Command Room built (~120 Silver + 40 Gold + 10 Tritium)</span></div>
+        <div class="chk" data-id="a4-2"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">3+ frigates recruited (hail a ship marked "Recruitable Frigate" — cap is 30 total)</span></div>
+        <div class="chk" data-id="a4-3"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">First expedition sent via the Navigator (keep fleet rating 2 stars above mission difficulty — max practical difficulty is 3 stars)</span></div>
+        <div class="chk" data-id="a4-4"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Never leave an expedition slot empty — up to 5 simultaneous, each needs its own Fleet Command Room</span></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 2.5 SETTLEMENT — flagship -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-city"/></svg><h3><span class="sec-num">14</span>Becoming a Settlement Overseer <span style="color:var(--gold); font-weight:400;">★ your own colony</span></h3></div>
+    <p style="color:var(--ink-dim); font-size:13px;">You're not building from an empty field — you take charge of an <strong>existing NPC settlement</strong> as its Overseer and grow it through your decisions. It becomes yours in every way that matters: you fund it, direct it, and watch its skyline grow.</p>
+
+    <div class="flow">
+      <div class="fstep"><svg class="ic"><use href="#i-pin"/></svg><div class="ftitle">Find one</div><div class="fsub">Organic broadcast, or buy a Settlement Chart from a Cartographer to pick your planet</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-check"/></svg><div class="ftitle">Apply</div><div class="fsub">Settlement Hub Interface at the central pillar</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-city"/></svg><div class="ftitle">Overseer's Office</div><div class="fsub">Unlocks Administration Terminal + Base Teleport Module</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-scroll"/></svg><div class="ftitle">Decide, repeat</div><div class="fsub">Disputes, arrivals, construction proposals — pick one side each time</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-star"/></svg><div class="ftitle">Class rises</div><div class="fsub">C → B → A → S as debt clears &amp; population grows</div></div>
+    </div>
+
+    <div class="note"><b>The one rule that matters most</b>Keep Productivity above Maintenance Cost. You <strong>cannot</strong> pay off settlement debt with your own units — the only way out is grinding Productivity back up. Prioritize Productivity picks until you're solidly in the black.</div>
+
+    <div class="balance">
+      <div class="bside bwin"><div class="blabel" style="color:var(--teal);">Productivity ↑</div><div class="bbar"><i></i></div></div>
+      <div class="bvs">&gt;</div>
+      <div class="bside blose"><div class="blabel" style="color:var(--coral);">Maintenance Cost</div><div class="bbar"><i></i></div></div>
+    </div>
+    <div class="flow-cap">This is the whole game: keep the left bar bigger than the right one, always.</div>
+
+    <details class="card">
+      <summary>Checklist — running your settlement</summary>
+      <div class="card-body">
+        <div class="chk" data-id="a5-1"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Settlement found (Chart recommended so you can pick the planet — you can only Overseer one at a time and can't move it later)</span></div>
+        <div class="chk" data-id="a5-2"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Overseer's Office built</span></div>
+        <div class="chk" data-id="a5-3"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Tracking 5 stats: Population, Happiness, Productivity, Maintenance, Sentinel Alert</span></div>
+        <div class="chk" data-id="a5-4"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Visiting at least every day or two of real time (neglect snowballs debt)</span></div>
+        <div class="chk" data-id="a5-5"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Collecting &amp; selling settlement production once profitable</span></div>
+      </div>
+    </details>
+    <div class="note"><b>Quest gate</b>Autophage/Echoes content has historically wanted a running settlement (the "A Trace of Metal" questline) before it triggers. Recent patches may have loosened this — but running one costs nothing and pays for itself either way.</div>
+  </div>
+
+  <!-- 2.6 portals -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-portal"/></svg><h3><span class="sec-num">15</span>Portals — unlock, charge, use</h3></div>
+    <div class="flow">
+      <div class="fstep"><svg class="ic"><use href="#i-scroll"/></svg><div class="ftitle">Learn the ability</div><div class="fsub">Taught during Artemis Path ("A Leap in the Dark")</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-target"/></svg><div class="ftitle">Collect glyphs</div><div class="fsub">1 per warp in "The Purge," or from Traveller graves</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-battery"/></svg><div class="ftitle">Charge the portal</div><div class="fsub">First use only — Sodium + Copper/Cadmium/Emeril/Indium</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-portal"/></svg><div class="ftitle">Dial &amp; travel</div><div class="fsub">12-glyph address, only glyphs you've unlocked, same-galaxy only</div></div>
+    </div>
+    <div class="note"><b>Community angle</b>Build a Portal at your own base once unlocked so others can visit your address. Large community-run hubs (wikis, subreddits) share addresses for exotic biomes, rare crashed ships, and great supercharged-slot rolls — worth a search when hunting something specific.</div>
+    <div class="chk" data-id="a6-1"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">At least one portal charged and used successfully</span></div>
+    <div class="chk" data-id="a6-2"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Base Portal built at your main base</span></div>
+  </div>
+
+  <!-- 2.7 story -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-scroll"/></svg><h3><span class="sec-num">16</span>Keep pushing the story</h3></div>
+    <div class="flow">
+      <div class="fstep"><svg class="ic"><use href="#i-scroll"/></svg><div class="ftitle">Atlas Path</div><div class="fsub">Runs alongside everything — dialogue &amp; warps, no combat prep needed</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-warn"/></svg><div class="ftitle">Harmonic Camp</div><div class="fsub">In a "Dissonant" system — claim Sentinel Multi-tool + Dissonance Spike location</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-portal"/></svg><div class="ftitle">Warp anywhere</div><div class="fsub">Triggers "Those Who Returned" (Autophage/Echoes)</div></div>
+      <div class="fstep"><svg class="ic"><use href="#i-star"/></svg><div class="ftitle">Multitudes</div><div class="fsub">Atlas + Autophage + Starseed installed → purple systems unlock</div></div>
+    </div>
+  </div>
+
+  <!-- 2.8 nexus -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-coin"/></svg><h3><span class="sec-num">17</span>Nexus, Quicksilver &amp; Guild ranks</h3></div>
+    <p style="color:var(--ink-dim); font-size:13px;">Check <strong>The Nexus</strong> at the Anomaly daily: regular missions, a daily Quicksilver mission (~250-400 QS, stacks 3 days), a weekend mission (~1,200-1,800 QS). All soloable. Spend Quicksilver with the Quicksilver Synthesis Companion.</p>
+  </div>
+
+  <!-- 2.9 s-class hunting -->
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-star"/></svg><h3><span class="sec-num">18</span>S-class hunting</h3></div>
+    <p style="color:var(--ink-dim); font-size:13px;">Push toward S-class ship, multi-tool, and exosuit — best base stats <em>and</em> most supercharged slots. Before finalizing a claim/purchase: save, check class + slot layout, reload if you don't like the roll — a well-known, developer-tolerated technique, not an exploit.</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ============ S-CLASS : LATE GAME ============ -->
+<!-- ============================================================ -->
+<div class="phase ph-s" id="s-class" data-phase="s">
+  <div class="phase-head">
+    <span class="phase-badge">S-CLASS</span>
+    <h2>Late Game — The Overseer</h2>
+  </div>
+  <p class="goal"><strong>Goal:</strong> the "everything this game has to offer" tier — story payoff, unique hunted ships, a maxed settlement and fleet, and the side content worth your remaining time.</p>
+  <div class="progress-track"><div class="progress-fill" id="pf-s"></div></div>
+  <div class="progress-label" id="pl-s">0 / 0 done</div>
+
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-star"/></svg><h3><span class="sec-num">19</span>Multitudes — purple systems &amp; deep ocean</h3></div>
+    <p style="color:var(--ink-dim); font-size:13px;">With Atlas + Autophage complete and the Starseed installed, pulse around until it triggers. Opens purple star systems and true deep-ocean worlds — current end-of-story content.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-rocket"/></svg><h3><span class="sec-num">20</span>Unique ships worth the hunt</h3></div>
+    <table>
+      <tr><th>Ship</th><th>How to get it</th></tr>
+      <tr><td>Sentinel Interceptor</td><td>Dissonant system → corrupted planet → Harmonic Camp puzzle (Echo Locator) or a 5-wave Sentinel fight → salvage (Radiant Shards, Inverted Mirror, Harmonic Brain) → repair</td></tr>
+      <tr><td>Living Ship</td><td>Grown from a Void Egg via its own quest chain — organic, not mechanical</td></tr>
+      <tr><td>Sentinel Multi-tool</td><td>Same Harmonic Camp terminal as the Interceptor — not mutually exclusive</td></tr>
+    </table>
+    <div class="note"><b>Community angle</b>Wikis/subreddits maintain running lists of portal addresses for exceptional rolls (e.g. S-class Sentinel ships with all 4 supercharged slots adjacent) — worth a search to skip the RNG grind.</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-city"/></svg><h3><span class="sec-num">21</span>Max your settlement &amp; fleet</h3></div>
+    <details class="card">
+      <summary>Checklist — endgame empire</summary>
+      <div class="card-body">
+        <div class="chk" data-id="s1-1"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Settlement pushed to S-class (Productivity-first, then balance in Happiness)</span></div>
+        <div class="chk" data-id="s1-2"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Capital-class freighter acquired/upgraded</span></div>
+        <div class="chk" data-id="s1-3"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Frigate fleet filled to the 30-frigate cap, all specializations represented</span></div>
+        <div class="chk" data-id="s1-4"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Every Fleet Command Room permanently assigned to an expedition</span></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-flag"/></svg><h3><span class="sec-num">22</span>Side content worth your time</h3></div>
+    <div class="chipgrid">
+      <div class="chip"><div class="ctop"><svg><use href="#i-target"/></svg><span class="cname">Xeno Arena</span></div><div class="cdesc">Creature battling. Holo-Arena tables at Anomaly/stations/settlements; beat Iteration: Oceanus for your first Retroviral Pellet.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-coin"/></svg><span class="cname">Fishing</span></div><div class="cdesc">Fishing Rig + Exo-Skiff, 160+ species, its own cooking recipes.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-gear"/></svg><span class="cname">Remnant salvage</span></div><div class="cdesc">Gravitino Coil gravity-gun turns scrap worlds into a profitable recycling loop.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-warn"/></svg><span class="cname">Current Expedition</span></div><div class="cdesc">Check the Nexus/Expedition terminal for whatever limited-time event is live now.</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="finish">
+      <div class="sec-title"><svg><use href="#i-check"/></svg><h3 style="margin:0;">The "I've basically finished it" checklist</h3></div>
+      <div class="card-body" style="border:none; margin-top:10px; padding-top:0;">
+        <div class="chk" data-id="fin1"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Artemis Path complete</span></div>
+        <div class="chk" data-id="fin2"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Atlas Path complete (The Purge done, all 16 glyphs known)</span></div>
+        <div class="chk" data-id="fin3"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Autophage/Echoes questline complete</span></div>
+        <div class="chk" data-id="fin4"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Multitudes unlocked, deep purple-system dive done</span></div>
+        <div class="chk" data-id="fin5"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">S-class ship, multi-tool, exosuit — good supercharged-slot rolls</span></div>
+        <div class="chk" data-id="fin6"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">At least one unique hunted ship (Interceptor and/or Living Ship)</span></div>
+        <div class="chk" data-id="fin7"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Capital freighter, fully built out, Stellar Extractor Room + Storage Rooms</span></div>
+        <div class="chk" data-id="fin8"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">30-frigate fleet, always running expeditions</span></div>
+        <div class="chk" data-id="fin9"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Settlement at S-class</span></div>
+        <div class="chk" data-id="fin10"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Industrial mega-farm you haven't had to think about in weeks</span></div>
+        <div class="chk" data-id="fin11"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">All Guild ranks &amp; race standings maxed</span></div>
+        <div class="chk" data-id="fin12"><span class="box"><svg><use href="#i-check"/></svg></span><span class="ctext">Portal address book complete (16 glyphs) + a base portal for visitors</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ============ APPENDIX ============ -->
+<!-- ============================================================ -->
+<div class="phase" id="appendix" data-phase="ap" style="border-top-color:var(--line);">
+  <div class="phase-head">
+    <span class="phase-badge" style="background:var(--panel2); color:var(--ink-dim); border:1px solid var(--line);">REFERENCE</span>
+    <h2>Appendix</h2>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-compass"/></svg><h3>Compressed build order</h3></div>
+    <table>
+      <tr><th>#</th><th>Do this</th></tr>
+      <tr><td>1</td><td>Repairs → Hyperdrive → first station visit</td></tr>
+      <tr><td>2</td><td>First base + Refiner + Teleporter</td></tr>
+      <tr><td>3</td><td>Survey Device → first small extractor farm</td></tr>
+      <tr><td>4</td><td>First Exocraft (Roamer)</td></tr>
+      <tr><td>5</td><td>Bank 5-10M units + Nanites</td></tr>
+      <tr><td>6</td><td>First freighter (distress-signal method)</td></tr>
+      <tr><td>7</td><td>Fleet Command Room → first frigates</td></tr>
+      <tr><td>8</td><td>Freighter fit-out (Storage, Stellar Extractor)</td></tr>
+      <tr><td>9</td><td>Settlement Chart → become Overseer</td></tr>
+      <tr><td>10</td><td>Industrial mega-farm (5-8 extractors, EM Generator)</td></tr>
+      <tr><td>11</td><td>Portal charging + glyph collection</td></tr>
+      <tr><td>12</td><td>Push Artemis → Atlas → Autophage</td></tr>
+      <tr><td>13</td><td>S-class hunting across all four loadouts</td></tr>
+      <tr><td>14</td><td>Multitudes → purple systems</td></tr>
+      <tr><td>15</td><td>Unique ship hunting + settlement/fleet maxing</td></tr>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-book"/></svg><h3>NPC quick directory</h3></div>
+    <div class="chipgrid">
+      <div class="chip"><div class="ctop"><svg><use href="#i-book"/></svg><span class="cname">Nada</span></div><div class="cdesc">Priest Entity, Korvax. Space Anomaly. Story, Quicksilver, Atlas/black-hole coordinates.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-book"/></svg><span class="cname">Polo</span></div><div class="cdesc">Specialist, Gek. Space Anomaly. Story, Quicksilver, coordinates.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-coin"/></svg><span class="cname">Quicksilver Synthesis Companion</span></div><div class="cdesc">"Quincy." Space Anomaly. Spends Quicksilver on cosmetics.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-book"/></svg><span class="cname">Iteration: Ares</span></div><div class="cdesc">Space Anomaly. Pays for milestones/discoveries, basic upgrades.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-book"/></svg><span class="cname">Iteration: Ariadne</span></div><div class="cdesc">Space Anomaly. Introduces the Nexus.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-book"/></svg><span class="cname">Iteration: Cronus</span></div><div class="cdesc">Space Anomaly. Food critic — pays for cooked dishes.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-book"/></svg><span class="cname">Iteration: Perses</span></div><div class="cdesc">Space Anomaly. Exocraft blueprints/upgrades.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-book"/></svg><span class="cname">Iteration: Oceanus</span></div><div class="cdesc">Space Anomaly. Xeno Arena creature battles.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-flag"/></svg><span class="cname">Mission Agent</span></div><div class="cdesc">Any Space Station. Race/Guild standing missions.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-pin"/></svg><span class="cname">Cartographer</span></div><div class="cdesc">Any Space Station. Sells charts — ruins, settlements, crashed ships/freighters.</div></div>
+      <div class="chip"><div class="ctop"><svg><use href="#i-gear"/></svg><span class="cname">Vy'keen Technician</span></div><div class="cdesc">Hired to your base. Exocraft unlock questline.</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title"><svg><use href="#i-compass"/></svg><h3>Where "the experience of others" lives</h3></div>
+    <p style="color:var(--ink-dim); font-size:13px;">The NMS Fandom/Miraheze wikis for exact current recipes (updated fast after patches) · community portal-address hubs and subreddits for exotic biomes, rare ships, and great supercharged-slot rolls · the in-game Nexus/Expedition terminal for whatever's currently live — it rotates every few weeks and no document stays current on it for you.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="overall" id="overall-progress">0 / 0 steps checked off</div>
+  <button class="resetbtn no-print" id="reset-btn">↺ Reset all progress</button>
+  <p style="margin-top:18px;">Compiled from current game mechanics as of mid-2026 (Swarm / Xeno Arena / Remnant updates). Specific sell prices, build costs, and quest triggers shift slightly with patches — treat the order of operations as the stable part, and trust the game over this page on any single number. Checkboxes save automatically on this device.</p>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+(function(){
+  var STORAGE_KEY = 'progress';
+  var state = {};
+  var hasStorage = (typeof window.storage !== 'undefined' && window.storage);
+
+  function computeProgress(){
+    var phases = ['now','c','a','s'];
+    var totalAll=0, doneAll=0;
+    document.querySelectorAll('.phase').forEach(function(ph){
+      var items = ph.querySelectorAll('.chk');
+      var done = 0;
+      items.forEach(function(it){ if(it.classList.contains('done')) done++; });
+      totalAll += items.length; doneAll += done;
+      var key = ph.getAttribute('data-phase');
+      var fill = document.getElementById('pf-'+key);
+      var label = document.getElementById('pl-'+key);
+      if(fill){ fill.style.width = items.length ? Math.round(done/items.length*100)+'%' : '0%'; }
+      if(label){ label.textContent = done+' / '+items.length+' done'; }
+    });
+    var overall = document.getElementById('overall-progress');
+    if(overall){ overall.textContent = doneAll+' / '+totalAll+' steps checked off'; }
+  }
+
+  function applyState(){
+    document.querySelectorAll('.chk').forEach(function(el){
+      var id = el.getAttribute('data-id');
+      if(state[id]){ el.classList.add('done'); } else { el.classList.remove('done'); }
+    });
+    computeProgress();
+  }
+
+  function saveState(){
+    if(!hasStorage) return;
+    try{ window.storage.set(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  async function loadState(){
+    if(!hasStorage){ applyState(); return; }
+    try{
+      var res = await window.storage.get(STORAGE_KEY);
+      state = (res && res.value) ? JSON.parse(res.value) : {};
+    }catch(e){ state = {}; }
+    applyState();
+  }
+
+  document.querySelectorAll('.chk').forEach(function(el){
+    el.addEventListener('click', function(){
+      var id = el.getAttribute('data-id');
+      var nowDone = !el.classList.contains('done');
+      state[id] = nowDone;
+      el.classList.toggle('done', nowDone);
+      computeProgress();
+      saveState();
+    });
+  });
+
+  var resetBtn = document.getElementById('reset-btn');
+  if(resetBtn){
+    resetBtn.addEventListener('click', function(){
+      state = {};
+      applyState();
+      saveState();
+    });
+  }
+
+  loadState();
+})();
+</script>
+
+</body>
+</html>
